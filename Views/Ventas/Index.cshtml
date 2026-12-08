@@ -1,0 +1,28 @@
+@model ComercialNazareth.ViewModels.VentaIndexViewModel
+@{ ViewData["Title"] = "Ventas"; }
+
+<main class="module-page sales-page">
+    <header class="module-hero module-hero--sales">
+        <div><span class="module-kicker">Caja diaria · Ascope</span><h1>Registro de ventas</h1><p>Revisa cada operación, identifica al cliente y descarga su comprobante.</p></div>
+        <div class="module-hero__aside"><span>@Model.TotalRegistros</span><small>ventas encontradas</small><a asp-action="Create" class="module-primary"><i class="bi bi-plus-lg"></i> Registrar venta</a></div>
+    </header>
+    @if (TempData["Mensaje"] != null) { <div class="module-notice"><i class="bi bi-check2-circle"></i><span>@TempData["Mensaje"]</span></div> }
+    <section class="module-toolbar">
+        <form asp-action="Index" method="get" class="module-search"><i class="bi bi-search"></i><input name="busqueda" value="@Model.Busqueda" placeholder="Buscar por venta, DNI o cliente" /><button type="submit">Buscar</button>@if (!string.IsNullOrWhiteSpace(Model.Busqueda)) { <a asp-action="Index">Quitar filtro</a> }</form>
+        <span class="module-pagecount">Página @Model.PaginaActual de @(Math.Max(Model.TotalPaginas, 1))</span>
+    </section>
+    @if (Model.Ventas.Any()) {
+        <section class="record-list">
+        @foreach (var item in Model.Ventas) {
+            <article class="record-row record-row--sale">
+                <div class="record-code"><small>VENTA</small><strong>#@item.IdVenta.ToString("D4")</strong></div>
+                <div class="record-main"><h2>@item.Cliente</h2><p>@(item.NumeroDocumento ?? "Cliente sin documento") · Atendido por @item.Usuario</p></div>
+                <div class="record-meta"><small>@item.FechaVenta.ToString("dd MMM yyyy · HH:mm")</small><span class="status-stamp">@item.MetodoPago</span></div>
+                <strong class="record-value">S/ @item.Total.ToString("N2")</strong>
+                <a asp-action="Details" asp-route-id="@item.IdVenta" class="record-action" aria-label="Ver venta"><i class="bi bi-arrow-up-right"></i></a>
+            </article>
+        }
+        </section>
+    } else { <section class="module-empty"><i class="bi bi-receipt"></i><h2>No encontramos ventas</h2><p>Prueba otra búsqueda o registra la primera operación.</p><a asp-action="Create">Registrar venta</a></section> }
+    @if (Model.TotalPaginas > 1) { <nav class="module-pagination" aria-label="Páginas">@for (int i=1; i<=Model.TotalPaginas; i++) { <a class="@(i == Model.PaginaActual ? "is-current" : "")" asp-action="Index" asp-route-pagina="@i" asp-route-busqueda="@Model.Busqueda">@i</a> }</nav> }
+</main>

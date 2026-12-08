@@ -1,0 +1,6 @@
+@model ComercialNazareth.Models.Proveedor
+@{ ViewData["Title"] = "Nuevo proveedor"; }
+<section class="workbench-page workbench-page--narrow"><a asp-action="Index" class="workbench-back"><i class="bi bi-arrow-left"></i> Volver</a><header class="workbench-head"><div><span>Abastecimiento</span><h1>Nuevo proveedor</h1><p>Registra solo los datos necesarios para contactarlo.</p></div></header>
+<form asp-action="Create" method="post" class="workbench-form"><div asp-validation-summary="All" class="workbench-errors"></div><div class="workbench-form-grid">
+<label class="workbench-field-wide"><span>Razón social</span><input asp-for="RazonSocial" placeholder="Nombre del proveedor" /></label><label><span>RUC</span><input asp-for="Ruc" maxlength="11" /></label><label><span>Teléfono</span><input asp-for="Telefono" /></label></div>
+<footer class="workbench-form-actions"><a asp-action="Index">Cancelar</a><button type="submit">Guardar proveedor</button></footer></form></section>

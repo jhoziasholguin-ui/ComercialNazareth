@@ -1,0 +1,9 @@
+@model List<ComercialNazareth.Models.Proveedor>
+@{ ViewData["Title"] = "Proveedores"; }
+<section class="workbench-page">
+ <header class="workbench-head"><div><span>Red de abastecimiento</span><h1>Proveedores de la bodega</h1><p>Contactos que mantienen abastecido el negocio.</p></div><a asp-action="Create" class="workbench-primary"><i class="bi bi-plus-lg"></i> Nuevo proveedor</a></header>
+ @if (TempData["Mensaje"] != null) { <div class="workbench-notice">@TempData["Mensaje"]</div> }
+ <div class="workbench-table-wrap"><table class="workbench-table"><thead><tr><th>Razón social</th><th>RUC</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead><tbody>
+ @foreach(var p in Model){<tr><td><strong>@p.RazonSocial</strong></td><td>@(p.Ruc ?? "—")</td><td>@(p.Telefono ?? "—")</td><td><span class="workbench-state @(p.Estado ? "is-on" : "is-off")">@(p.Estado ? "Activo" : "Inactivo")</span></td><td class="workbench-actions"><a asp-action="Details" asp-route-id="@p.IdProveedor">Ver</a><a asp-action="Edit" asp-route-id="@p.IdProveedor">Editar</a>@if(!p.Estado){<form asp-action="Reactivate" asp-route-id="@p.IdProveedor" method="post">@Html.AntiForgeryToken()<button>Reactivar</button></form>}</td></tr>}
+ </tbody></table></div>
+</section>

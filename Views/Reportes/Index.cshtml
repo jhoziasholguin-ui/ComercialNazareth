@@ -1,0 +1,10 @@
+@{ ViewData["Title"]="Reportes"; }
+<main class="module-page reports-page">
+<header class="module-hero module-hero--reports"><div><span class="module-kicker">Lectura del negocio</span><h1>Cuaderno de reportes</h1><p>Tres formas directas de entender qué se vende, qué rota y cómo pagan tus clientes.</p></div><div class="module-hero__aside"><span>03</span><small>lecturas disponibles</small></div></header>
+<section class="report-index">
+<a asp-controller="Reportes" asp-action="Ventas" class="report-chapter"><span>01</span><div><small>Movimiento de caja</small><h2>Ventas por periodo</h2><p>Compara ingresos y operaciones dentro de las fechas que elijas.</p></div><i class="bi bi-arrow-right"></i></a>
+<a asp-controller="Reportes" asp-action="Productos" class="report-chapter"><span>02</span><div><small>Rotación de almacén</small><h2>Productos más vendidos</h2><p>Descubre qué productos salen con mayor frecuencia y cantidad.</p></div><i class="bi bi-arrow-right"></i></a>
+<a asp-controller="Reportes" asp-action="MetodoPago" class="report-chapter"><span>03</span><div><small>Preferencia del cliente</small><h2>Métodos de pago</h2><p>Revisa el reparto entre efectivo, Yape, Plin y tarjeta.</p></div><i class="bi bi-arrow-right"></i></a>
+</section>
+<aside class="report-note"><i class="bi bi-journal-text"></i><div><strong>Consejo de cierre</strong><p>Revisa ventas y productos al final de cada semana para preparar la siguiente compra.</p></div></aside>
+</main>

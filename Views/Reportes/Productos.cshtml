@@ -1,0 +1,177 @@
+﻿@model List<ComercialNazareth.ViewModels.ReporteProductosViewModel>
+
+@{
+    ViewData["Title"] = "Productos Más Vendidos";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Productos Más Vendidos
+            </h2>
+
+            <p class="text-muted mb-0">
+                Consulta los productos con mayor cantidad de ventas.
+            </p>
+        </div>
+
+        <a asp-controller="Reportes"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Volver
+
+        </a>
+
+    </div>
+
+
+    @if (Model.Any())
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h5 class="fw-bold mb-0">
+                        Ranking de productos
+                    </h5>
+
+                    <span class="badge bg-primary">
+                        @Model.Count producto(s)
+                    </span>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Posición
+                                </th>
+
+                                <th>
+                                    Producto
+                                </th>
+
+                                <th class="text-center">
+                                    Cantidad vendida
+                                </th>
+
+                                <th class="text-end">
+                                    Total generado
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @{
+                                int posicion = 1;
+                            }
+
+                            @foreach (var producto in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            #@posicion
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-semibold">
+                                        @producto.Producto
+                                    </td>
+
+                                    <td class="text-center">
+                                        @producto.CantidadVendida
+                                    </td>
+
+                                    <td class="text-end fw-semibold">
+                                        S/ @producto.TotalGenerado.ToString("N2")
+                                    </td>
+
+                                </tr>
+
+                                posicion++;
+                            }
+
+                        </tbody>
+
+                        <tfoot>
+
+                            <tr class="table-light">
+
+                                <th colspan="2"
+                                    class="text-end">
+
+                                    TOTAL:
+
+                                </th>
+
+                                <th class="text-center">
+
+                                    @Model.Sum(
+                                        x => x.CantidadVendida
+                                    )
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    S/
+                                    @Model.Sum(
+                                        x => x.TotalGenerado
+                                    ).ToString("N2")
+
+                                </th>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-box-seam fs-1 text-muted"></i>
+
+                <h5 class="mt-3">
+                    No hay productos vendidos
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Todavía no existen detalles de venta registrados.
+                </p>
+
+            </div>
+
+        </div>
+    }
+
+</div>

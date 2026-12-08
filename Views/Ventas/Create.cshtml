@@ -1,0 +1,2142 @@
+﻿@model ComercialNazareth.ViewModels.VentaCreateViewModel
+
+@{
+    ViewData["Title"] = "Nueva Venta";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            <i class="bi bi-cart-plus-fill me-2 text-primary"></i>
+            Nueva Venta
+        </h2>
+
+        <p class="text-muted mb-0">
+            Registra una nueva venta y actualiza el stock automáticamente.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver al listado
+
+    </a>
+
+</div>
+
+
+<form asp-action="Create"
+      method="post"
+      id="formVenta">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger">
+    </div>
+
+
+    <!-- =====================================================
+         CLIENTE
+    ====================================================== -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-person-fill me-2 text-primary"></i>
+                    Cliente
+
+                </h5>
+
+                <button type="button"
+                        id="btnPublicoGeneral"
+                        class="btn btn-outline-secondary btn-sm">
+
+                    <i class="bi bi-person-dash me-1"></i>
+                    Público general
+
+                </button>
+
+            </div>
+
+
+            <div class="row g-3">
+
+                <div class="col-md-8">
+
+                    <label class="form-label fw-semibold">
+                        DNI / Documento
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-person-vcard"></i>
+                        </span>
+
+                        <input type="text"
+                               id="numeroDocumento"
+                               class="form-control"
+                               placeholder="Ingrese número de documento" />
+
+                        <button type="button"
+                                id="btnBuscarCliente"
+                                class="btn btn-primary">
+
+                            <i class="bi bi-search me-1"></i>
+                            Buscar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATOS QUE SE ENVIARÁN A LA VENTA -->
+
+            <input asp-for="IdCliente"
+                   id="idCliente"
+                   type="hidden" />
+
+            <input asp-for="ClienteNombre"
+                   id="clienteNombre"
+                   type="hidden" />
+
+            <input asp-for="ClienteDocumento"
+                   id="clienteDocumento"
+                   type="hidden" />
+
+
+            <!-- CLIENTE ENCONTRADO -->
+
+            <div id="clienteEncontrado"
+                 class="mt-4"
+                 style="display:none;">
+
+                <div class="alert alert-success mb-0">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="cliente-avatar">
+
+                            <i class="bi bi-person-check-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <div class="fw-bold"
+                                 id="nombreCliente">
+                            </div>
+
+                            <div class="small">
+
+                                <span id="documentoCliente">
+                                </span>
+
+                                <span id="telefonoCliente"
+                                      class="ms-3">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLIENTE NO ENCONTRADO -->
+
+            <div id="clienteNoEncontrado"
+                 class="mt-4"
+                 style="display:none;">
+
+                <div class="alert alert-warning mb-0">
+
+                    <div class="d-flex align-items-start gap-3">
+
+                        <i class="bi bi-person-exclamation fs-4"></i>
+
+                        <div class="flex-grow-1">
+
+                            <div class="fw-semibold">
+                                Cliente no encontrado
+                            </div>
+
+                            <div class="small mb-3">
+
+                                Puedes registrarlo rápidamente
+                                sin salir de la venta o continuar
+                                como público general.
+
+                            </div>
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <button type="button"
+                                        id="btnAbrirRegistroCliente"
+                                        class="btn btn-primary btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalCliente">
+
+                                    <i class="bi bi-person-plus-fill me-1"></i>
+                                    Registrar cliente
+
+                                </button>
+
+                                <button type="button"
+                                        id="btnPublicoGeneralDesdeNoEncontrado"
+                                        class="btn btn-outline-secondary btn-sm">
+
+                                    <i class="bi bi-person-dash me-1"></i>
+                                    Público general
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PÚBLICO GENERAL -->
+
+            <div id="publicoGeneral"
+                 class="mt-4"
+                 style="display:none;">
+
+                <div class="alert alert-secondary mb-0">
+
+                    <i class="bi bi-person me-2"></i>
+
+                    Venta configurada para:
+
+                    <strong>
+                        Público general
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRODUCTOS
+    ====================================================== -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">
+
+                <i class="bi bi-box-seam-fill me-2 text-primary"></i>
+                Agregar productos
+
+            </h5>
+
+
+            <div class="input-group mb-3">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-search"></i>
+
+                </span>
+
+                <input type="text"
+                       id="buscarProducto"
+                       class="form-control"
+                       placeholder="Buscar producto, categoría o marca..." />
+
+                <button type="button"
+                        id="btnBuscarProducto"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-search me-1"></i>
+                    Buscar
+
+                </button>
+
+            </div>
+
+
+            <div id="resultadoProductos"
+                 class="row g-3">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CARRITO
+    ====================================================== -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-cart-check-fill me-2 text-primary"></i>
+                    Productos de la venta
+
+                </h5>
+
+                <span class="badge bg-primary"
+                      id="cantidadProductos">
+
+                    0 productos
+
+                </span>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>
+                                Producto
+                            </th>
+
+                            <th width="120">
+                                Precio
+                            </th>
+
+                            <th width="140">
+                                Cantidad
+                            </th>
+
+                            <th width="130">
+                                Subtotal
+                            </th>
+
+                            <th width="80">
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="carritoBody">
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center py-5 text-muted">
+
+                                <i class="bi bi-cart-x display-5 d-block mb-2"></i>
+
+                                No has agregado productos.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="row justify-content-end">
+
+                <div class="col-lg-4">
+
+                    <div class="bg-light rounded-3 p-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span class="fw-semibold">
+                                Total
+                            </span>
+
+                            <span class="fs-4 fw-bold text-primary"
+                                  id="totalVenta">
+
+                                S/ 0.00
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MÉTODO DE PAGO
+    ====================================================== -->
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">
+
+                <i class="bi bi-credit-card-fill me-2 text-primary"></i>
+                Pago
+
+            </h5>
+
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label asp-for="MetodoPago"
+                           class="form-label fw-semibold">
+
+                        Método de pago
+
+                    </label>
+
+                    <select asp-for="MetodoPago"
+                            class="form-select">
+
+                        <option value="EFECTIVO">
+                            Efectivo
+                        </option>
+
+                        <option value="TARJETA">
+                            Tarjeta
+                        </option>
+
+                        <option value="YAPE">
+                            Yape
+                        </option>
+
+                        <option value="PLIN">
+                            Plin
+                        </option>
+
+                        <option value="TRANSFERENCIA">
+                            Transferencia
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="MetodoPago"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DETALLES QUE RECIBIRÁ ASP.NET -->
+
+    <div id="inputsDetalles">
+    </div>
+
+
+    <!-- BOTONES -->
+
+    <div class="d-flex justify-content-end gap-2">
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-x-circle me-1"></i>
+            Cancelar
+
+        </a>
+
+        <button type="submit"
+                id="btnRegistrarVenta"
+                class="btn btn-success px-4">
+
+            <i class="bi bi-check-circle-fill me-1"></i>
+            Registrar Venta
+
+        </button>
+
+    </div>
+
+</form>
+
+
+<!-- =========================================================
+     MODAL REGISTRAR CLIENTE
+     IMPORTANTE: está FUERA del formVenta
+========================================================== -->
+
+<div class="modal fade"
+     id="modalCliente"
+     tabindex="-1"
+     aria-labelledby="modalClienteLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5 class="modal-title"
+                        id="modalClienteLabel">
+
+                        <i class="bi bi-person-plus-fill me-2 text-primary"></i>
+
+                        Registrar cliente
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Al guardarlo será seleccionado
+                        automáticamente para esta venta.
+
+                    </small>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body p-4">
+
+
+                <!-- ERRORES -->
+
+                <div id="erroresCliente"
+                     class="alert alert-danger"
+                     style="display:none;">
+                </div>
+
+
+                <!-- DOCUMENTO -->
+
+                <h6 class="mb-3">
+
+                    <i class="bi bi-person-vcard me-2"></i>
+                    Identificación
+
+                </h6>
+
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Tipo de documento
+                        </label>
+
+                        <select id="nuevoTipoDocumento"
+                                class="form-select">
+
+                            <option value="DNI">
+                                DNI
+                            </option>
+
+                            <option value="CE">
+                                Carné de extranjería
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-8 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Número de documento
+                        </label>
+
+                        <input type="text"
+                               id="nuevoNumeroDocumento"
+                               class="form-control"
+                               placeholder="Ej. 76543210" />
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-3" />
+
+
+                <!-- DATOS PERSONALES -->
+
+                <h6 class="mb-3">
+
+                    <i class="bi bi-person me-2"></i>
+                    Datos personales
+
+                </h6>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Nombres
+                        </label>
+
+                        <input type="text"
+                               id="nuevoNombres"
+                               class="form-control"
+                               placeholder="Ej. Juan Carlos" />
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Apellidos
+                        </label>
+
+                        <input type="text"
+                               id="nuevoApellidos"
+                               class="form-control"
+                               placeholder="Ej. Pérez Torres" />
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-3" />
+
+
+                <!-- CONTACTO -->
+
+                <h6 class="mb-3">
+
+                    <i class="bi bi-telephone me-2"></i>
+                    Información de contacto
+
+                </h6>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Teléfono
+                        </label>
+
+                        <input type="text"
+                               id="nuevoTelefono"
+                               class="form-control"
+                               placeholder="Ej. 987654321" />
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Correo
+                        </label>
+
+                        <input type="email"
+                               id="nuevoEmail"
+                               class="form-control"
+                               placeholder="cliente@correo.com" />
+
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Dirección
+                    </label>
+
+                    <textarea id="nuevaDireccion"
+                              class="form-control"
+                              rows="2"
+                              placeholder="Dirección del cliente..."></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancelar
+
+                </button>
+
+                <button type="button"
+                        id="btnGuardarCliente"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-floppy-fill me-1"></i>
+                    Guardar cliente
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial"
+        );
+    }
+
+
+    <script>
+
+        // =========================================================
+        // CARRITO
+        // =========================================================
+
+        let carrito = [];
+
+
+        // =========================================================
+        // BUSCAR CLIENTE
+        // =========================================================
+
+        document
+            .getElementById("btnBuscarCliente")
+            .addEventListener(
+                "click",
+                buscarCliente
+            );
+
+
+        document
+            .getElementById("numeroDocumento")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        buscarCliente();
+                    }
+                }
+            );
+
+
+        async function buscarCliente() {
+
+            const documento =
+                document
+                    .getElementById("numeroDocumento")
+                    .value
+                    .trim();
+
+
+            if (!documento) {
+
+                alert(
+                    "Ingrese un número de documento."
+                );
+
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/Ventas/BuscarCliente?numeroDocumento=${encodeURIComponent(documento)}`
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                ocultarEstadosCliente();
+
+
+                if (data.encontrado) {
+
+                    seleccionarCliente(
+                        data.cliente
+                    );
+
+                }
+                else {
+
+                    limpiarCliente();
+
+                    document
+                        .getElementById(
+                            "clienteNoEncontrado"
+                        )
+                        .style.display =
+                        "block";
+                }
+
+            }
+            catch {
+
+                alert(
+                    "No se pudo realizar la búsqueda del cliente."
+                );
+            }
+        }
+
+
+        // =========================================================
+        // SELECCIONAR CLIENTE
+        // =========================================================
+
+        function seleccionarCliente(
+            cliente
+        ) {
+
+            document
+                .getElementById(
+                    "idCliente"
+                )
+                .value =
+                cliente.idCliente;
+
+
+            document
+                .getElementById(
+                    "clienteNombre"
+                )
+                .value =
+                `${cliente.nombres} ${cliente.apellidos}`;
+
+
+            document
+                .getElementById(
+                    "clienteDocumento"
+                )
+                .value =
+                cliente.numeroDocumento;
+
+
+            document
+                .getElementById(
+                    "nombreCliente"
+                )
+                .textContent =
+                `${cliente.nombres} ${cliente.apellidos}`;
+
+
+            document
+                .getElementById(
+                    "documentoCliente"
+                )
+                .textContent =
+                `${cliente.tipoDocumento}: ${cliente.numeroDocumento}`;
+
+
+            document
+                .getElementById(
+                    "telefonoCliente"
+                )
+                .textContent =
+                cliente.telefono
+                    ? `Tel: ${cliente.telefono}`
+                    : "";
+
+
+            ocultarEstadosCliente();
+
+
+            document
+                .getElementById(
+                    "clienteEncontrado"
+                )
+                .style.display =
+                "block";
+        }
+
+
+        // =========================================================
+        // LIMPIAR CLIENTE
+        // =========================================================
+
+        function limpiarCliente() {
+
+            document
+                .getElementById("idCliente")
+                .value = "";
+
+            document
+                .getElementById("clienteNombre")
+                .value = "";
+
+            document
+                .getElementById("clienteDocumento")
+                .value = "";
+        }
+
+
+        function ocultarEstadosCliente() {
+
+            document
+                .getElementById(
+                    "clienteEncontrado"
+                )
+                .style.display =
+                "none";
+
+            document
+                .getElementById(
+                    "clienteNoEncontrado"
+                )
+                .style.display =
+                "none";
+
+            document
+                .getElementById(
+                    "publicoGeneral"
+                )
+                .style.display =
+                "none";
+        }
+
+
+        // =========================================================
+        // PÚBLICO GENERAL
+        // =========================================================
+
+        document
+            .getElementById(
+                "btnPublicoGeneral"
+            )
+            .addEventListener(
+                "click",
+                seleccionarPublicoGeneral
+            );
+
+
+        document
+            .getElementById(
+                "btnPublicoGeneralDesdeNoEncontrado"
+            )
+            .addEventListener(
+                "click",
+                seleccionarPublicoGeneral
+            );
+
+
+        function seleccionarPublicoGeneral() {
+
+            limpiarCliente();
+
+            ocultarEstadosCliente();
+
+
+            document
+                .getElementById(
+                    "numeroDocumento"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "publicoGeneral"
+                )
+                .style.display =
+                "block";
+        }
+
+
+        // =========================================================
+        // ABRIR REGISTRO DE CLIENTE
+        // =========================================================
+
+        document
+            .getElementById(
+                "btnAbrirRegistroCliente"
+            )
+            .addEventListener(
+                "click",
+                function() {
+
+                    const documento =
+                        document
+                            .getElementById(
+                                "numeroDocumento"
+                            )
+                            .value
+                            .trim();
+
+
+                    document
+                        .getElementById(
+                            "nuevoNumeroDocumento"
+                        )
+                        .value =
+                        documento;
+
+
+                    document
+                        .getElementById(
+                            "erroresCliente"
+                        )
+                        .style.display =
+                        "none";
+                }
+            );
+
+
+        // =========================================================
+        // REGISTRAR CLIENTE RÁPIDO
+        // =========================================================
+
+        document
+            .getElementById(
+                "btnGuardarCliente"
+            )
+            .addEventListener(
+                "click",
+                registrarCliente
+            );
+
+
+        async function registrarCliente() {
+
+            const boton =
+                document
+                    .getElementById(
+                        "btnGuardarCliente"
+                    );
+
+
+            const errores =
+                document
+                    .getElementById(
+                        "erroresCliente"
+                    );
+
+
+            errores.style.display =
+                "none";
+
+            errores.innerHTML =
+                "";
+
+
+            const tipoDocumento =
+                document
+                    .getElementById(
+                        "nuevoTipoDocumento"
+                    )
+                    .value;
+
+
+            const numeroDocumento =
+                document
+                    .getElementById(
+                        "nuevoNumeroDocumento"
+                    )
+                    .value
+                    .trim();
+
+
+            const nombres =
+                document
+                    .getElementById(
+                        "nuevoNombres"
+                    )
+                    .value
+                    .trim();
+
+
+            const apellidos =
+                document
+                    .getElementById(
+                        "nuevoApellidos"
+                    )
+                    .value
+                    .trim();
+
+
+            if (!numeroDocumento) {
+
+                mostrarErrorCliente(
+                    "El número de documento es obligatorio."
+                );
+
+                return;
+            }
+
+
+            if (tipoDocumento === "DNI" &&
+                !/^\d{8}$/.test(numeroDocumento)) {
+
+                mostrarErrorCliente(
+                    "El DNI debe contener exactamente 8 números."
+                );
+
+                return;
+            }
+
+
+            if (!nombres) {
+
+                mostrarErrorCliente(
+                    "Los nombres son obligatorios."
+                );
+
+                return;
+            }
+
+
+            if (!apellidos) {
+
+                mostrarErrorCliente(
+                    "Los apellidos son obligatorios."
+                );
+
+                return;
+            }
+
+
+            const datos =
+                new URLSearchParams();
+
+
+            datos.append(
+                "TipoDocumento",
+                tipoDocumento
+            );
+
+
+            datos.append(
+                "NumeroDocumento",
+                numeroDocumento
+            );
+
+
+            datos.append(
+                "Nombres",
+                nombres
+            );
+
+
+            datos.append(
+                "Apellidos",
+                apellidos
+            );
+
+
+            datos.append(
+                "Telefono",
+                document
+                    .getElementById(
+                        "nuevoTelefono"
+                    )
+                    .value
+                    .trim()
+            );
+
+
+            datos.append(
+                "Email",
+                document
+                    .getElementById(
+                        "nuevoEmail"
+                    )
+                    .value
+                    .trim()
+            );
+
+
+            datos.append(
+                "Direccion",
+                document
+                    .getElementById(
+                        "nuevaDireccion"
+                    )
+                    .value
+                    .trim()
+            );
+
+
+            const token =
+                document.querySelector(
+                    '#formVenta input[name="__RequestVerificationToken"]'
+                ).value;
+
+
+            datos.append(
+                "__RequestVerificationToken",
+                token
+            );
+
+
+            boton.disabled =
+                true;
+
+
+            boton.innerHTML = `
+                    <span
+                        class="spinner-border spinner-border-sm me-2">
+                    </span>
+
+                    Guardando...
+                `;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/Ventas/RegistrarClienteRapido",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/x-www-form-urlencoded"
+                            },
+
+                            body:
+                                datos.toString()
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok ||
+                    !data.registrado) {
+
+                    const mensajes =
+                        data.errores ??
+                        [
+                            "No se pudo registrar el cliente."
+                        ];
+
+
+                    errores.innerHTML =
+                        mensajes
+                            .map(
+                                mensaje =>
+                                    `<div>${mensaje}</div>`
+                            )
+                            .join("");
+
+
+                    errores.style.display =
+                        "block";
+
+
+                    return;
+                }
+
+
+                seleccionarCliente(
+                    data.cliente
+                );
+
+
+                document
+                    .getElementById(
+                        "numeroDocumento"
+                    )
+                    .value =
+                    data.cliente.numeroDocumento;
+
+
+                const modalElemento =
+                    document
+                        .getElementById(
+                            "modalCliente"
+                        );
+
+
+                const modal =
+                    bootstrap.Modal.getInstance(
+                        modalElemento
+                    );
+
+
+                modal.hide();
+
+
+                limpiarFormularioCliente();
+
+            }
+            catch {
+
+                mostrarErrorCliente(
+                    "Ocurrió un error al registrar el cliente."
+                );
+            }
+            finally {
+
+                boton.disabled =
+                    false;
+
+
+                boton.innerHTML = `
+                        <i class="bi bi-floppy-fill me-1"></i>
+                        Guardar cliente
+                    `;
+            }
+        }
+
+
+        function mostrarErrorCliente(
+            mensaje
+        ) {
+
+            const errores =
+                document
+                    .getElementById(
+                        "erroresCliente"
+                    );
+
+
+            errores.innerHTML =
+                mensaje;
+
+
+            errores.style.display =
+                "block";
+        }
+
+
+        function limpiarFormularioCliente() {
+
+            document
+                .getElementById(
+                    "nuevoNumeroDocumento"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "nuevoNombres"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "nuevoApellidos"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "nuevoTelefono"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "nuevoEmail"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "nuevaDireccion"
+                )
+                .value = "";
+        }
+
+
+        // =========================================================
+        // BUSCAR PRODUCTOS
+        // =========================================================
+
+        document
+            .getElementById(
+                "btnBuscarProducto"
+            )
+            .addEventListener(
+                "click",
+                buscarProductos
+            );
+
+
+        document
+            .getElementById(
+                "buscarProducto"
+            )
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        buscarProductos();
+                    }
+                }
+            );
+
+
+        async function buscarProductos() {
+
+            const busqueda =
+                document
+                    .getElementById(
+                        "buscarProducto"
+                    )
+                    .value
+                    .trim();
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/Ventas/BuscarProductos?busqueda=${encodeURIComponent(busqueda)}`
+                    );
+
+
+                const productos =
+                    await response.json();
+
+
+                mostrarProductos(
+                    productos
+                );
+
+            }
+            catch {
+
+                alert(
+                    "No se pudieron buscar los productos."
+                );
+            }
+        }
+
+
+        // =========================================================
+        // MOSTRAR PRODUCTOS
+        // =========================================================
+
+        function mostrarProductos(
+            productos
+        ) {
+
+            const contenedor =
+                document
+                    .getElementById(
+                        "resultadoProductos"
+                    );
+
+
+            contenedor.innerHTML =
+                "";
+
+
+            if (productos.length === 0) {
+
+                contenedor.innerHTML = `
+
+                        <div class="col-12">
+
+                            <div class="alert alert-secondary">
+
+                                <i class="bi bi-box-seam me-1"></i>
+
+                                No se encontraron productos disponibles.
+
+                            </div>
+
+                        </div>
+                    `;
+
+                return;
+            }
+
+
+            productos.forEach(
+                producto => {
+
+                    const columna =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    columna.className =
+                        "col-xl-3 col-lg-4 col-md-6";
+
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    card.className =
+                        "card h-100 border shadow-sm";
+
+
+                    const imagenHtml =
+                        producto.imagen
+                            ? `
+                                    <img
+                                        src="${producto.imagen}"
+                                        alt="${producto.nombre}"
+                                        style="
+                                            width:100px;
+                                            height:90px;
+                                            object-fit:contain;
+                                        "
+                                    />
+                                  `
+                            : `
+                                    <i class="
+                                        bi bi-box-seam
+                                        display-5
+                                        text-muted">
+                                    </i>
+                                  `;
+
+
+                    card.innerHTML = `
+
+                            <div class="card-body">
+
+                                <div class="text-center mb-3">
+
+                                    ${imagenHtml}
+
+                                </div>
+
+
+                                <h6 class="fw-bold">
+                                    ${producto.nombre}
+                                </h6>
+
+
+                                <div class="small text-muted">
+                                    ${producto.categoria}
+                                </div>
+
+
+                                <div class="small text-muted mb-2">
+                                    ${producto.marca}
+                                </div>
+
+
+                                <div class="d-flex justify-content-between align-items-center">
+
+                                    <span class="fw-bold text-primary">
+
+                                        S/
+                                        ${Number(producto.precio).toFixed(2)}
+
+                                    </span>
+
+
+                                    <span class="badge bg-light text-dark border">
+
+                                        Stock:
+                                        ${producto.stock}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="card-footer bg-white">
+
+                            </div>
+                        `;
+
+
+                    const boton =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    boton.type =
+                        "button";
+
+
+                    boton.className =
+                        "btn btn-primary btn-sm w-100";
+
+
+                    boton.innerHTML = `
+
+                            <i class="bi bi-cart-plus me-1"></i>
+
+                            Agregar
+                        `;
+
+
+                    boton.addEventListener(
+                        "click",
+                        function() {
+
+                            agregarProducto(
+                                producto
+                            );
+                        }
+                    );
+
+
+                    card
+                        .querySelector(
+                            ".card-footer"
+                        )
+                        .appendChild(
+                            boton
+                        );
+
+
+                    columna.appendChild(
+                        card
+                    );
+
+
+                    contenedor.appendChild(
+                        columna
+                    );
+                }
+            );
+        }
+
+
+        // =========================================================
+        // AGREGAR PRODUCTO
+        // =========================================================
+
+        function agregarProducto(
+            producto
+        ) {
+
+            const existente =
+                carrito.find(
+                    p =>
+                        p.idProducto ===
+                        producto.idProducto
+                );
+
+
+            if (existente) {
+
+                if (existente.cantidad >=
+                    producto.stock) {
+
+                    alert(
+                        `No hay más stock disponible para ${producto.nombre}.`
+                    );
+
+                    return;
+                }
+
+
+                existente.cantidad++;
+
+            }
+            else {
+
+                carrito.push(
+                    {
+                        idProducto:
+                            producto.idProducto,
+
+                        nombre:
+                            producto.nombre,
+
+                        precio:
+                            Number(
+                                producto.precio
+                            ),
+
+                        stock:
+                            producto.stock,
+
+                        cantidad:
+                            1
+                    }
+                );
+            }
+
+
+            actualizarCarrito();
+        }
+
+
+        // =========================================================
+        // CAMBIAR CANTIDAD
+        // =========================================================
+
+        function cambiarCantidad(
+            idProducto,
+            cantidad
+        ) {
+
+            const producto =
+                carrito.find(
+                    p =>
+                        p.idProducto ===
+                        idProducto
+                );
+
+
+            if (!producto)
+                return;
+
+
+            cantidad =
+                parseInt(
+                    cantidad
+                );
+
+
+            if (isNaN(cantidad) ||
+                cantidad < 1) {
+
+                cantidad = 1;
+            }
+
+
+            if (cantidad >
+                producto.stock) {
+
+                alert(
+                    `Stock máximo disponible: ${producto.stock}`
+                );
+
+
+                cantidad =
+                    producto.stock;
+            }
+
+
+            producto.cantidad =
+                cantidad;
+
+
+            actualizarCarrito();
+        }
+
+
+        // =========================================================
+        // ELIMINAR PRODUCTO
+        // =========================================================
+
+        function eliminarProducto(
+            idProducto
+        ) {
+
+            carrito =
+                carrito.filter(
+                    p =>
+                        p.idProducto !==
+                        idProducto
+                );
+
+
+            actualizarCarrito();
+        }
+
+
+        // =========================================================
+        // ACTUALIZAR CARRITO
+        // =========================================================
+
+        function actualizarCarrito() {
+
+            const body =
+                document
+                    .getElementById(
+                        "carritoBody"
+                    );
+
+
+            const inputs =
+                document
+                    .getElementById(
+                        "inputsDetalles"
+                    );
+
+
+            body.innerHTML =
+                "";
+
+
+            inputs.innerHTML =
+                "";
+
+
+            if (carrito.length === 0) {
+
+                body.innerHTML = `
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center py-5 text-muted">
+
+                                <i class="
+                                    bi bi-cart-x
+                                    display-5
+                                    d-block
+                                    mb-2">
+                                </i>
+
+                                No has agregado productos.
+
+                            </td>
+
+                        </tr>
+                    `;
+
+
+                document
+                    .getElementById(
+                        "totalVenta"
+                    )
+                    .textContent =
+                    "S/ 0.00";
+
+
+                document
+                    .getElementById(
+                        "cantidadProductos"
+                    )
+                    .textContent =
+                    "0 productos";
+
+
+                return;
+            }
+
+
+            let total = 0;
+
+
+            carrito.forEach(
+                (producto, index) => {
+
+                    const subtotal =
+                        producto.precio *
+                        producto.cantidad;
+
+
+                    total +=
+                        subtotal;
+
+
+                    const fila =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    fila.innerHTML = `
+
+                            <td>
+
+                                <div class="fw-semibold">
+                                    ${producto.nombre}
+                                </div>
+
+                                <small class="text-muted">
+
+                                    Stock disponible:
+                                    ${producto.stock}
+
+                                </small>
+
+                            </td>
+
+
+                            <td>
+
+                                S/
+                                ${producto.precio.toFixed(2)}
+
+                            </td>
+
+
+                            <td>
+
+                            </td>
+
+
+                            <td class="fw-semibold">
+
+                                S/
+                                ${subtotal.toFixed(2)}
+
+                            </td>
+
+
+                            <td>
+
+                            </td>
+                        `;
+
+
+                    // Input cantidad
+
+                    const inputCantidad =
+                        document.createElement(
+                            "input"
+                        );
+
+
+                    inputCantidad.type =
+                        "number";
+
+
+                    inputCantidad.className =
+                        "form-control form-control-sm";
+
+
+                    inputCantidad.value =
+                        producto.cantidad;
+
+
+                    inputCantidad.min =
+                        "1";
+
+
+                    inputCantidad.max =
+                        producto.stock;
+
+
+                    inputCantidad.addEventListener(
+                        "change",
+                        function() {
+
+                            cambiarCantidad(
+                                producto.idProducto,
+                                this.value
+                            );
+                        }
+                    );
+
+
+                    fila.children[2]
+                        .appendChild(
+                            inputCantidad
+                        );
+
+
+                    // Botón eliminar
+
+                    const botonEliminar =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    botonEliminar.type =
+                        "button";
+
+
+                    botonEliminar.className =
+                        "btn btn-outline-danger btn-sm";
+
+
+                    botonEliminar.innerHTML = `
+
+                            <i class="bi bi-trash"></i>
+                        `;
+
+
+                    botonEliminar.addEventListener(
+                        "click",
+                        function() {
+
+                            eliminarProducto(
+                                producto.idProducto
+                            );
+                        }
+                    );
+
+
+                    fila.children[4]
+                        .appendChild(
+                            botonEliminar
+                        );
+
+
+                    body.appendChild(
+                        fila
+                    );
+
+
+                    // ASP.NET Model Binding
+
+                    inputs.insertAdjacentHTML(
+                        "beforeend",
+                        `
+
+                            <input
+                                type="hidden"
+                                name="Detalles[${index}].IdProducto"
+                                value="${producto.idProducto}"
+                            />
+
+                            <input
+                                type="hidden"
+                                name="Detalles[${index}].Cantidad"
+                                value="${producto.cantidad}"
+                            />
+
+                            `
+                    );
+                }
+            );
+
+
+            document
+                .getElementById(
+                    "totalVenta"
+                )
+                .textContent =
+                `S/ ${total.toFixed(2)}`;
+
+
+            document
+                .getElementById(
+                    "cantidadProductos"
+                )
+                .textContent =
+                `${carrito.length} producto${carrito.length === 1 ? "" : "s"}`;
+        }
+
+
+        // =========================================================
+        // VALIDAR VENTA ANTES DE POST
+        // =========================================================
+
+        document
+            .getElementById(
+                "formVenta"
+            )
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    if (carrito.length === 0) {
+
+                        event.preventDefault();
+
+
+                        alert(
+                            "Debe agregar al menos un producto."
+                        );
+
+
+                        return;
+                    }
+
+
+                    const boton =
+                        document
+                            .getElementById(
+                                "btnRegistrarVenta"
+                            );
+
+
+                    boton.disabled =
+                        true;
+
+
+                    boton.innerHTML = `
+
+                            <span
+                                class="spinner-border spinner-border-sm me-2">
+                            </span>
+
+                            Registrando...
+                        `;
+                }
+            );
+
+    </script>
+
+}

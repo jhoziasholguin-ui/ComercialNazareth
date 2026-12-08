@@ -1,0 +1,3 @@
+@model ComercialNazareth.Models.Proveedor
+@{ ViewData["Title"] = "Desactivar proveedor"; }
+<section class="workbench-page workbench-page--narrow"><article class="workbench-confirm"><i class="bi bi-pause-circle"></i><span>Confirmación</span><h1>¿Desactivar a @Model.RazonSocial?</h1><p>No se borrarán sus compras. Solo dejará de aparecer al registrar nuevas reposiciones.</p><form asp-action="DeleteConfirmed" asp-route-id="@Model.IdProveedor" method="post">@Html.AntiForgeryToken()<a asp-action="Index">Mantener activo</a><button type="submit">Sí, desactivar</button></form></article></section>

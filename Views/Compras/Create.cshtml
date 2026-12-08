@@ -1,0 +1,18 @@
+@model ComercialNazareth.ViewModels.CompraCreateViewModel
+@{ ViewData["Title"] = "Registrar reposición"; }
+<section class="workbench-page workbench-page--narrow">
+ <a asp-action="Index" class="workbench-back"><i class="bi bi-arrow-left"></i> Volver a compras</a>
+ <header class="workbench-head"><div><span>Movimiento de entrada</span><h1>Registrar compra</h1><p>Elige un producto y anota cuántas unidades ingresan.</p></div></header>
+ <form asp-action="Create" method="post" class="workbench-form">
+  <div asp-validation-summary="All" class="workbench-errors"></div>
+  <div class="workbench-form-grid">
+   <label><span>Proveedor</span><select asp-for="IdProveedor"><option value="0">Seleccione</option>@foreach(var p in Model.Proveedores){<option value="@p.IdProveedor">@p.RazonSocial</option>}</select></label>
+   <label><span>Producto</span><select asp-for="IdProducto"><option value="0">Seleccione</option>@foreach(var p in Model.Productos){<option value="@p.IdProducto">@p.Nombre (stock @p.Stock)</option>}</select></label>
+   <label><span>Cantidad recibida</span><input asp-for="Cantidad" type="number" min="1" /></label>
+   <label><span>Costo por unidad</span><input asp-for="CostoUnitario" type="number" min="0.01" step="0.01" /></label>
+   <label><span>Fecha de compra</span><input asp-for="FechaCompra" type="date" /></label>
+   <label class="workbench-field-wide"><span>Nota opcional</span><textarea asp-for="Observacion" rows="3" placeholder="Ej. Factura o condición de entrega"></textarea></label>
+  </div>
+  <footer class="workbench-form-actions"><a asp-action="Index">Cancelar</a><button type="submit"><i class="bi bi-check2"></i> Guardar y aumentar stock</button></footer>
+ </form>
+</section>

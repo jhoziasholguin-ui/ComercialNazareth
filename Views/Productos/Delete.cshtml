@@ -1,0 +1,318 @@
+﻿@model ComercialNazareth.ViewModels.ProductoViewModel
+
+@{
+    ViewData["Title"] = "Desactivar producto";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1 text-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Desactivar producto
+        </h2>
+
+        <p class="text-muted mb-0">
+            Confirma la desactivación lógica del producto seleccionado.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver
+    </a>
+</div>
+
+<div class="alert alert-warning d-flex align-items-start gap-3 shadow-sm">
+    <i class="bi bi-exclamation-circle-fill fs-4"></i>
+
+    <div>
+        <strong>Importante</strong>
+
+        <div class="small">
+            El producto no será eliminado de la base de datos.
+            Solo cambiará su estado a inactivo y podrá reactivarse posteriormente.
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="text-center">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Imagen))
+                    {
+                        <img src="@Model.Imagen"
+                             alt="@Model.Nombre"
+                             class="img-fluid rounded-3 border p-2 bg-white"
+                             style="max-height: 300px; object-fit: contain;" />
+                    }
+                    else
+                    {
+                        <div class="producto-delete-sin-imagen">
+                            <i class="bi bi-image"></i>
+                            <span>Sin imagen</span>
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="d-flex justify-content-between align-items-start mb-4">
+
+                    <div>
+                        <span class="text-muted small">
+                            Código #@Model.IdProducto
+                        </span>
+
+                        <h3 class="mb-1">
+                            @Model.Nombre
+                        </h3>
+
+                        <div class="d-flex gap-2 flex-wrap mt-2">
+
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                <i class="bi bi-tag-fill me-1"></i>
+                                @Model.Categoria
+                            </span>
+
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi bi-bookmark-star me-1"></i>
+                                @Model.Marca
+                            </span>
+
+                        </div>
+                    </div>
+
+                    @if (Model.Estado)
+                    {
+                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                            <i class="bi bi-circle-fill me-1 estado-punto"></i>
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill bg-secondary-subtle text-secondary border px-3 py-2">
+                            <i class="bi bi-circle-fill me-1 estado-punto"></i>
+                            Inactivo
+                        </span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <div class="mb-4">
+
+                    <label class="text-muted small fw-semibold">
+                        DESCRIPCIÓN
+                    </label>
+
+                    <p class="mb-0 mt-1">
+                        @(string.IsNullOrWhiteSpace(Model.Descripcion)
+                            ? "Sin descripción"
+                            : Model.Descripcion)
+                    </p>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-4">
+
+                        <div class="detalle-stat">
+
+                            <div class="detalle-stat-icon">
+                                <i class="bi bi-cash-coin"></i>
+                            </div>
+
+                            <div>
+                                <small class="text-muted">
+                                    Precio
+                                </small>
+
+                                <div class="fw-bold">
+                                    S/ @Model.Precio.ToString("N2")
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+
+                        <div class="detalle-stat">
+
+                            <div class="detalle-stat-icon">
+                                <i class="bi bi-boxes"></i>
+                            </div>
+
+                            <div>
+                                <small class="text-muted">
+                                    Stock actual
+                                </small>
+
+                                <div>
+                                    @if (Model.Stock <= Model.StockMinimo)
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                            <i class="bi bi-exclamation-triangle me-1"></i>
+                                            @Model.Stock - Stock bajo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                            @Model.Stock
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+
+                        <div class="detalle-stat">
+
+                            <div class="detalle-stat-icon">
+                                <i class="bi bi-bell-fill"></i>
+                            </div>
+
+                            <div>
+                                <small class="text-muted">
+                                    Stock mínimo
+                                </small>
+
+                                <div class="fw-semibold">
+                                    @Model.StockMinimo
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="detalle-fecha-icon">
+                                <i class="bi bi-calendar-plus"></i>
+                            </div>
+
+                            <div>
+                                <small class="text-muted">
+                                    Fecha de creación
+                                </small>
+
+                                <div class="fw-semibold">
+                                    @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="detalle-fecha-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+
+                            <div>
+                                <small class="text-muted">
+                                    Última actualización
+                                </small>
+
+                                <div class="fw-semibold">
+
+                                    @if (Model.FechaActualizacion.HasValue)
+                                    {
+                                        @Model.FechaActualizacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            Nunca actualizado
+                                        </span>
+                                    }
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer bg-white d-flex justify-content-end gap-2 p-3">
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-x-circle me-1"></i>
+            Cancelar
+
+        </a>
+
+        @if (Model.Estado)
+        {
+            <form asp-action="DeleteConfirmed"
+                  method="post"
+                  class="d-inline">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.IdProducto" />
+
+                <button type="submit"
+                        class="btn btn-danger px-4">
+
+                    <i class="bi bi-power me-1"></i>
+                    Confirmar desactivación
+
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-secondary" disabled>
+                <i class="bi bi-lock-fill me-1"></i>
+                Producto inactivo
+            </button>
+        }
+
+    </div>
+</div>

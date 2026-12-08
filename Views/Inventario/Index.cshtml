@@ -1,0 +1,26 @@
+@model ComercialNazareth.ViewModels.InventarioViewModel
+@{ ViewData["Title"] = "Inventario y alertas"; }
+
+<section class="workbench-page">
+    <header class="workbench-head">
+        <div><span>Control de bodega</span><h1>Inventario que requiere atención</h1><p>Revisa faltantes y fechas cercanas antes de abrir caja.</p></div>
+        <a asp-controller="Compras" asp-action="Create" class="workbench-primary"><i class="bi bi-box-arrow-in-down"></i> Registrar reposición</a>
+    </header>
+    @if (TempData["Mensaje"] != null) { <div class="workbench-notice">@TempData["Mensaje"]</div> }
+    <div class="workbench-columns">
+        <article class="workbench-sheet">
+            <header><span class="workbench-count">@Model.StockBajo.Count</span><div><h2>Stock bajo</h2><p>Productos que llegaron a su mínimo.</p></div></header>
+            @if (!Model.StockBajo.Any()) { <div class="workbench-empty">No hay productos por reponer.</div> }
+            @foreach (var item in Model.StockBajo) {
+                <div class="workbench-row"><div><strong>@item.Nombre</strong><small>Mínimo: @item.StockMinimo</small></div><b>@item.Stock un.</b><a asp-controller="Productos" asp-action="Edit" asp-route-id="@item.IdProducto">Revisar</a></div>
+            }
+        </article>
+        <article class="workbench-sheet workbench-sheet--warm">
+            <header><span class="workbench-count">@Model.PorVencer.Count</span><div><h2>Productos por vencer</h2><p>Próximos 30 días.</p></div></header>
+            @if (!Model.PorVencer.Any()) { <div class="workbench-empty">No hay vencimientos cercanos.</div> }
+            @foreach (var item in Model.PorVencer) {
+                <div class="workbench-row"><div><strong>@item.Nombre</strong><small>@item.Stock unidades</small></div><b>@item.FechaVencimiento?.ToString("dd/MM/yyyy")</b><a asp-controller="Productos" asp-action="Edit" asp-route-id="@item.IdProducto">Editar</a></div>
+            }
+        </article>
+    </div>
+</section>

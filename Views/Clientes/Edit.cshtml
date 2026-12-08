@@ -1,0 +1,250 @@
+﻿@model ComercialNazareth.ViewModels.ClienteEditViewModel
+
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            <i class="bi bi-pencil-square me-2 text-warning"></i>
+            Editar Cliente
+        </h2>
+
+        <p class="text-muted mb-0">
+            Modifica la información del cliente.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver al listado
+
+    </a>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+        <form asp-action="Edit"
+              method="post">
+
+            <input asp-for="IdCliente"
+                   type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger">
+            </div>
+
+            <h5 class="mb-3">
+                <i class="bi bi-person-vcard me-2"></i>
+                Identificación
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label asp-for="TipoDocumento"
+                           class="form-label fw-semibold">
+                        Tipo de documento
+                    </label>
+
+                    <select asp-for="TipoDocumento"
+                            class="form-select">
+
+                        <option value="DNI">DNI</option>
+                        <option value="CE">Carné de extranjería</option>
+
+                    </select>
+
+                    <span asp-validation-for="TipoDocumento"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-8 mb-3">
+
+                    <label asp-for="NumeroDocumento"
+                           class="form-label fw-semibold">
+                        Número de documento
+                    </label>
+
+                    <input asp-for="NumeroDocumento"
+                           class="form-control" 
+                           readonly />
+
+                    <span asp-validation-for="NumeroDocumento"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-3">
+                <i class="bi bi-person me-2"></i>
+                Datos personales
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Nombres"
+                           class="form-label fw-semibold">
+                        Nombres
+                    </label>
+
+                    <input asp-for="Nombres"
+                           class="form-control" 
+                           readonly />
+
+                    <span asp-validation-for="Nombres"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Apellidos"
+                           class="form-label fw-semibold">
+                        Apellidos
+                    </label>
+
+                    <input asp-for="Apellidos"
+                           class="form-control" 
+                           readonly />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-3">
+                <i class="bi bi-telephone-fill me-2"></i>
+                Información de contacto
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Telefono"
+                           class="form-label fw-semibold">
+                        Teléfono
+                    </label>
+
+                    <input asp-for="Telefono"
+                           class="form-control" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label fw-semibold">
+                        Correo electrónico
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Direccion"
+                       class="form-label fw-semibold">
+                    Dirección
+                </label>
+
+                <textarea asp-for="Direccion"
+                          class="form-control"
+                          rows="3">
+                </textarea>
+
+                <span asp-validation-for="Direccion"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Estado"
+                       class="form-label fw-semibold">
+                    Estado
+                </label>
+
+                <div class="form-check form-switch">
+
+                    <input asp-for="Estado"
+                           class="form-check-input"
+                           role="switch" />
+
+                    <label asp-for="Estado"
+                           class="form-check-label">
+                        Cliente activo
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-warning px-4">
+
+                    <i class="bi bi-floppy-fill me-1"></i>
+                    Actualizar Cliente
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

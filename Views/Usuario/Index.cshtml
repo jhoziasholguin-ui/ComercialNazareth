@@ -1,0 +1,9 @@
+@model IEnumerable<ComercialNazareth.Models.Usuario>
+@{ ViewData["Title"]="Usuarios"; var usuarios=Model?.ToList() ?? new(); }
+<main class="module-page users-page">
+<header class="module-hero module-hero--users"><div><span class="module-kicker">Equipo Comercial Nazareth</span><h1>Accesos y responsabilidades</h1><p>Controla quién atiende la caja y quién administra la tienda.</p></div><div class="module-hero__aside"><span>@usuarios.Count(u=>u.Estado)</span><small>cuentas activas</small>@if(User.IsInRole("ADMIN")){<a asp-action="Registrar" class="module-primary"><i class="bi bi-person-plus"></i> Crear usuario</a>}</div></header>
+@if(TempData["Mensaje"]!=null){<div class="module-notice"><i class="bi bi-check2-circle"></i><span>@TempData["Mensaje"]</span></div>}
+<section class="team-roster">
+@if(usuarios.Any()){foreach(var usuario in usuarios){<article class="team-member"><div class="customer-monogram">@usuario.Nombres.Substring(0,1)@usuario.Apellidos.Substring(0,1)</div><div class="record-main"><small>USUARIO #@usuario.IdUsuario.ToString("D2")</small><h2>@usuario.Nombres @usuario.Apellidos</h2><p>@usuario.Email</p></div><span class="role-label">@usuario.NombreRol</span><span class="status-stamp @(usuario.Estado ? "" : "is-off")">@(usuario.Estado ? "Activo":"Inactivo")</span><div class="record-links"><a asp-action="Details" asp-route-id="@usuario.IdUsuario">Ver</a>@if(User.IsInRole("ADMIN")){<a asp-action="Editar" asp-route-id="@usuario.IdUsuario">Editar</a><form asp-action="@(usuario.Estado ? "Delete":"Reactivate")" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@usuario.IdUsuario"/><button>@(usuario.Estado ? "Desactivar":"Reactivar")</button></form>}</div></article>}}else{<div class="module-empty"><i class="bi bi-person-badge"></i><h2>No hay usuarios</h2><p>Crea la primera cuenta para el equipo.</p></div>}
+</section>
+</main>

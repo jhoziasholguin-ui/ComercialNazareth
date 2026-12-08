@@ -1,0 +1,448 @@
+﻿@model ComercialNazareth.ViewModels.ReporteVentasIndexViewModel
+
+@{
+    ViewData["Title"] = "Reporte de Ventas";
+}
+
+<div class="container-fluid">
+
+    <!-- =========================================
+         ENCABEZADO
+    ========================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Reporte de Ventas
+            </h2>
+
+            <p class="text-muted mb-0">
+                Consulta las ventas realizadas por rango de fechas.
+            </p>
+
+        </div>
+
+        <a asp-controller="Reportes"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-1"></i>
+
+            Volver
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         FILTRO DE FECHAS
+    ========================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-controller="Reportes"
+                  asp-action="Ventas"
+                  method="get">
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-4">
+
+                        <label for="desde"
+                               class="form-label fw-semibold">
+
+                            Fecha desde
+
+                        </label>
+
+                        <input type="date"
+                               id="desde"
+                               name="desde"
+                               class="form-control"
+                               value="@Model.Desde?.ToString("yyyy-MM-dd")" />
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <label for="hasta"
+                               class="form-label fw-semibold">
+
+                            Fecha hasta
+
+                        </label>
+
+                        <input type="date"
+                               id="hasta"
+                               name="hasta"
+                               class="form-control"
+                               value="@Model.Hasta?.ToString("yyyy-MM-dd")" />
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+
+                            <i class="bi bi-search me-1"></i>
+
+                            Generar reporte
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MENSAJE DE ERROR
+    ========================================== -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+            @TempData["Error"]
+
+        </div>
+    }
+
+
+    <!-- =========================================
+         RESULTADOS
+    ========================================== -->
+    @if (Model.Ventas.Any())
+    {
+        <div class="d-flex justify-content-between
+                        align-items-center mb-3">
+
+            <div class="text-muted">
+
+                <i class="bi bi-receipt me-1"></i>
+
+                Total encontrados:
+
+                <strong>
+                    @Model.TotalRegistros
+                </strong>
+
+            </div>
+
+
+            @if (Model.TotalPaginas > 0)
+            {
+                <small class="text-muted">
+
+                    Página
+                    <strong>@Model.PaginaActual</strong>
+                    de
+                    <strong>@Model.TotalPaginas</strong>
+
+                </small>
+            }
+
+        </div>
+
+
+        <!-- =========================================
+             TABLA
+        ========================================== -->
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between
+                align-items-center mb-3">
+
+                    <h5 class="fw-bold mb-0">
+                        Resultados
+                    </h5>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        <span class="badge bg-primary">
+                            @Model.TotalRegistros venta(s)
+                        </span>
+
+                        <a asp-controller="Reportes"
+                           asp-action="ExportarVentasExcel"
+                           asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd")"
+                           asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd")"
+                           class="btn btn-success btn-sm">
+
+                            <i class="bi bi-file-earmark-excel-fill me-1"></i>
+
+                            Exportar Excel
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Venta
+                                </th>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Cliente
+                                </th>
+
+                                <th>
+                                    Usuario
+                                </th>
+
+                                <th>
+                                    Método de pago
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th class="text-end">
+                                    Total
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var venta in Model.Ventas)
+                            {
+                                <tr>
+
+                                    <td>
+                                        #@venta.IdVenta
+                                    </td>
+
+                                    <td>
+                                        @venta.FechaVenta.ToString(
+                                        "dd/MM/yyyy HH:mm"
+                                                                )
+                            </td>
+
+                            <td>
+                                @venta.Cliente
+                            </td>
+
+                            <td>
+                                @venta.Usuario
+                            </td>
+
+                            <td>
+                                @venta.MetodoPago
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    @venta.Estado
+
+                                </span>
+
+                            </td>
+
+                            <td class="text-end fw-semibold">
+
+                                S/
+                                @venta.Total.ToString("N2")
+
+                            </td>
+
+                        </tr>
+                                                }
+
+                        </tbody>
+
+
+                        <!-- =========================================
+                             TOTAL DEL RANGO COMPLETO
+                        ========================================== -->
+
+                        <tfoot>
+
+                            <tr class="table-light">
+
+                                <th colspan="6"
+                                    class="text-end">
+
+                                    TOTAL VENDIDO:
+
+                                </th>
+
+                                <th class="text-end">
+
+                                    S/
+                                    @Model.TotalVendido.ToString("N2")
+
+                                </th>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             PAGINACIÓN
+        ========================================== -->
+        @if (Model.TotalPaginas > 1)
+        {
+            <nav class="mt-4">
+
+                <ul class="pagination justify-content-end">
+
+
+                    <!-- =====================================
+                         ANTERIOR
+                    ====================================== -->
+
+                    <li class="page-item
+                                @(Model.PaginaActual == 1
+                                                    ? "disabled"
+                                                    : "")">
+
+                <a class="page-link"
+                   asp-controller="Reportes"
+                   asp-action="Ventas"
+                   asp-route-pagina="@(Model.PaginaActual - 1)"
+                   asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd")"
+                   asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd")">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                            Anterior
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =====================================
+                         NÚMEROS DE PÁGINA
+                    ====================================== -->
+            @for (
+                        int i = 1;
+                        i <= Model.TotalPaginas;
+                        i++
+                        )
+                    {
+                        <li class="page-item
+                                        @(i == Model.PaginaActual
+                                                            ? "active"
+                                                            : "")">
+
+                <a class="page-link"
+                   asp-controller="Reportes"
+                   asp-action="Ventas"
+                   asp-route-pagina="@i"
+                   asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd")"
+                   asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd")">
+
+                                @i
+
+                            </a>
+
+                        </li>
+                        }
+
+
+                <!-- =====================================
+                     SIGUIENTE
+                ====================================== -->
+
+                <li class="page-item
+                            @(Model.PaginaActual == Model.TotalPaginas
+                                                ? "disabled"
+                                                : "")">
+
+                <a class="page-link"
+                   asp-controller="Reportes"
+                   asp-action="Ventas"
+                   asp-route-pagina="@(Model.PaginaActual + 1)"
+                   asp-route-desde="@Model.Desde?.ToString("yyyy-MM-dd")"
+                   asp-route-hasta="@Model.Hasta?.ToString("yyyy-MM-dd")">
+
+                            Siguiente
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+        }
+
+    }
+    else
+    {
+        <!-- =========================================
+             SIN RESULTADOS
+        ========================================== -->
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-bar-chart fs-1 text-muted"></i>
+
+                <h5 class="mt-3">
+                    No hay ventas para mostrar
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Selecciona un rango de fechas
+                    y genera el reporte.
+                </p>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "ComercialNazareth + ComercialNazareth.API",
+    "Projects": [
+      {
+        "Path": "ComercialNazareth.API\\ComercialNazareth.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ComercialNazareth.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

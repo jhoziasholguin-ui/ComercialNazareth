@@ -1,0 +1,109 @@
+@model ComercialNazareth.ViewModels.LoginViewModel
+
+@{ ViewData["Title"] = "Iniciar sesión"; Layout = null; }
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Acceso al sistema de ventas e inventario de Comercial Nazareth." />
+    <title>Iniciar sesión · Comercial Nazareth</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-body">
+    <main class="login-shell">
+        <section class="login-story" aria-labelledby="historia-nazareth">
+            <div class="login-brand">
+                <span class="login-brand-mark" aria-hidden="true">N</span>
+                <span><strong>Comercial Nazareth</strong><small>Ascope · La Libertad</small></span>
+            </div>
+
+            <div class="login-story-copy">
+                <span class="login-eyebrow">Desde hace más de dos décadas</span>
+                <h1 id="historia-nazareth">20 años cerca de cada familia.</h1>
+                <p>El mismo trato de siempre, ahora con ventas e inventario organizados en un solo lugar.</p>
+            </div>
+
+            <div class="market-illustration" aria-hidden="true">
+                <div class="market-awning"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="market-window">
+                    <div class="market-shelf shelf-top"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="market-shelf shelf-bottom"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="market-caption"><span>Venta local</span><span>Stock al día</span><span>Atención cercana</span></div>
+            </div>
+        </section>
+
+        <section class="login-form-panel" aria-labelledby="titulo-login">
+            <div class="login-form-wrap">
+                <div class="login-mobile-brand" aria-hidden="true">
+                    <span class="login-brand-mark">N</span><strong>Comercial Nazareth</strong>
+                </div>
+                <header class="login-header">
+                    <span class="login-kicker">Acceso al sistema</span>
+                    <h2 id="titulo-login">Bienvenido de vuelta</h2>
+                    <p>Ingresa tus datos para continuar con la gestión del negocio.</p>
+                </header>
+
+                <form asp-controller="Auth" asp-action="Login" method="post" class="login-form">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="login-alert" role="alert"></div>
+
+                    <div class="login-field">
+                        <label asp-for="Email" class="form-label">Correo electrónico</label>
+                        <div class="login-input-wrap">
+                            <i class="bi bi-envelope" aria-hidden="true"></i>
+                            <input asp-for="Email" class="form-control" placeholder="admin@nazareth.pe" autocomplete="email" />
+                        </div>
+                        <span asp-validation-for="Email" class="login-validation"></span>
+                    </div>
+
+                    <div class="login-field">
+                        <label asp-for="Password" class="form-label">Contraseña</label>
+                        <div class="login-input-wrap login-password-wrap">
+                            <i class="bi bi-lock" aria-hidden="true"></i>
+                            <input asp-for="Password" id="password" class="form-control" placeholder="Ingresa tu contraseña" autocomplete="current-password" />
+                            <button type="button" id="mostrarPassword" class="login-password-toggle" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i id="iconoPassword" class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="login-validation"></span>
+                    </div>
+
+                    <div class="login-options">
+                        <div class="form-check">
+                            <input asp-for="Recordarme" class="form-check-input" />
+                            <label asp-for="Recordarme" class="form-check-label">Mantener mi sesión abierta</label>
+                        </div>
+                        <span class="login-secure-note"><i class="bi bi-lock-fill"></i> Acceso protegido</span>
+                    </div>
+
+                    <button type="submit" class="login-submit">
+                        <span>Ingresar al sistema</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <footer class="login-footer">Uso interno · Comercial Nazareth</footer>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const password = document.getElementById("password");
+        const boton = document.getElementById("mostrarPassword");
+        const icono = document.getElementById("iconoPassword");
+        boton.addEventListener("click", function () {
+            const mostrar = password.type === "password";
+            password.type = mostrar ? "text" : "password";
+            icono.classList.toggle("bi-eye", !mostrar);
+            icono.classList.toggle("bi-eye-slash", mostrar);
+            boton.setAttribute("aria-pressed", mostrar.toString());
+            boton.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+        });
+    </script>
+</body>
+</html>

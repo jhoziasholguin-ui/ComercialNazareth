@@ -1,0 +1,9 @@
+@model List<ComercialNazareth.ViewModels.CompraViewModel>
+@{ ViewData["Title"] = "Reposición"; }
+<section class="workbench-page">
+ <header class="workbench-head"><div><span>Entrada de mercadería</span><h1>Compras a proveedores</h1><p>Cada registro aumenta automáticamente el stock.</p></div><a asp-action="Create" class="workbench-primary"><i class="bi bi-plus-lg"></i> Nueva compra</a></header>
+ @if (TempData["Mensaje"] != null) { <div class="workbench-notice">@TempData["Mensaje"]</div> }
+ <div class="workbench-table-wrap"><table class="workbench-table"><thead><tr><th>Fecha</th><th>Proveedor</th><th>Producto</th><th>Cantidad</th><th>Costo</th><th>Total</th></tr></thead><tbody>
+ @foreach(var item in Model){<tr><td>@item.FechaCompra.ToString("dd/MM/yyyy")</td><td><strong>@item.Proveedor</strong></td><td>@item.Producto</td><td>@item.Cantidad un.</td><td>S/ @item.CostoUnitario.ToString("N2")</td><td><strong>S/ @item.Total.ToString("N2")</strong></td></tr>}
+ </tbody></table>@if(!Model.Any()){<div class="workbench-empty">Aún no hay compras registradas.</div>}</div>
+</section>

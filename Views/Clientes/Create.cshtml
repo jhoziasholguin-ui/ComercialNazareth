@@ -1,0 +1,478 @@
+﻿@model ComercialNazareth.ViewModels.ClienteCreateViewModel
+
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            <i class="bi bi-person-plus-fill me-2 text-primary"></i>
+            Nuevo Cliente
+        </h2>
+
+        <p class="text-muted mb-0">
+            Registra un nuevo cliente en el sistema.
+        </p>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+
+        <i class="bi bi-arrow-left me-1"></i>
+        Volver al listado
+
+    </a>
+
+</div>
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
+        <form asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger">
+            </div>
+
+            <h5 class="mb-3">
+                <i class="bi bi-person-vcard me-2"></i>
+                Identificación
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label asp-for="TipoDocumento"
+                           class="form-label fw-semibold">
+                        Tipo de documento
+                    </label>
+
+                    <select asp-for="TipoDocumento"
+                            class="form-select">
+
+                        <option value="DNI">
+                            DNI
+                        </option>
+
+                        <option value="CE">
+                            Carné de extranjería
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="TipoDocumento"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-8 mb-3">
+
+                    <label asp-for="NumeroDocumento"
+                           class="form-label fw-semibold">
+                        Número de documento
+                    </label>
+
+                    <div class="input-group">
+
+                        <input asp-for="NumeroDocumento"
+                               id="NumeroDocumento"
+                               class="form-control"
+                               maxlength="8"
+                               placeholder="Ej. 76543210" />
+
+                        <button type="button"
+                                id="btnBuscarDni"
+                                class="btn btn-outline-primary">
+
+                            <i class="bi bi-search me-1"></i>
+                            Consultar DNI
+
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="NumeroDocumento"
+                          class="text-danger">
+                    </span>
+
+                    <div id="mensajeDni"
+                         class="mt-2">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-3">
+                <i class="bi bi-person me-2"></i>
+                Datos personales
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Nombres"
+                           class="form-label fw-semibold">
+                        Nombres
+                    </label>
+
+                    <input asp-for="Nombres"
+                           id="Nombres"
+                           class="form-control"
+                           placeholder="Se completará automáticamente"
+                           readonly />
+
+                    <span asp-validation-for="Nombres"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Apellidos"
+                           class="form-label fw-semibold">
+                        Apellidos
+                    </label>
+
+                    <input asp-for="Apellidos"
+                           id="Apellidos"
+                           class="form-control"
+                           placeholder="Se completará automáticamente"
+                           readonly />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-3">
+                <i class="bi bi-telephone-fill me-2"></i>
+                Información de contacto
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Telefono"
+                           class="form-label fw-semibold">
+                        Teléfono
+                    </label>
+
+                    <input asp-for="Telefono"
+                           class="form-control"
+                           placeholder="Ej. 987654321" />
+
+                    <span asp-validation-for="Telefono"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label fw-semibold">
+                        Correo electrónico
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="cliente@correo.com" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Direccion"
+                       class="form-label fw-semibold">
+                    Dirección
+                </label>
+
+                <textarea asp-for="Direccion"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Dirección del cliente..."></textarea>
+
+                <span asp-validation-for="Direccion"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancelar
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="bi bi-floppy-fill me-1"></i>
+                    Guardar Cliente
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        // =========================================
+        // CAPITALIZAR NOMBRES
+        // =========================================
+
+        function capitalizarNombre(texto) {
+
+            if (!texto)
+                return "";
+
+            return texto
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, " ")
+                .replace(/(^|\s)\S/g, letra => letra.toUpperCase());
+        }
+
+
+        // =========================================
+        // CONSULTAR DNI
+        // =========================================
+
+        document
+            .getElementById("btnBuscarDni")
+            .addEventListener("click", async function() {
+
+                const dniInput =
+                    document.getElementById("NumeroDocumento");
+
+                const nombresInput =
+                    document.getElementById("Nombres");
+
+                const apellidosInput =
+                    document.getElementById("Apellidos");
+
+                const mensaje =
+                    document.getElementById("mensajeDni");
+
+                const boton =
+                    document.getElementById("btnBuscarDni");
+
+                const dni =
+                    dniInput.value.trim();
+
+
+                // =========================================
+                // VALIDAR DNI
+                // =========================================
+
+                if (!/^\d{8}$/.test(dni)) {
+
+                    mensaje.innerHTML = `
+                                <div class="alert alert-warning py-2">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                    El DNI debe tener 8 dígitos.
+                                </div>
+                            `;
+
+                    return;
+                }
+
+
+                // =========================================
+                // ESTADO CARGANDO
+                // =========================================
+
+                boton.disabled = true;
+
+                boton.innerHTML = `
+                            <span class="spinner-border spinner-border-sm me-1">
+                            </span>
+                            Consultando...
+                        `;
+
+                mensaje.innerHTML = "";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            '@Url.Action("BuscarDni", "Clientes")'
+                            + '?dni='
+                            + encodeURIComponent(dni)
+                        );
+
+
+                    const data = await response.json();
+
+                    // El servidor explica si falta el token o si el
+                    // proveedor externo no está disponible.
+                    if (!response.ok) {
+                        mensaje.innerHTML = `
+                            <div class="alert alert-warning py-2">
+                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                ${data.mensaje ?? "No se pudo consultar el DNI."}
+                            </div>
+                        `;
+                        return;
+                    }
+
+
+                    // =====================================
+                    // CLIENTE YA REGISTRADO
+                    // =====================================
+
+                    if (data.registrado) {
+
+                        nombresInput.value =
+                            capitalizarNombre(
+                                data.cliente.nombres
+                            );
+
+                        apellidosInput.value =
+                            capitalizarNombre(
+                                data.cliente.apellidos
+                            );
+
+                        mensaje.innerHTML = `
+                                    <div class="alert alert-info py-2">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Este DNI ya está registrado
+                                        como cliente.
+                                    </div>
+                                `;
+
+                        return;
+                    }
+
+
+                    // =====================================
+                    // PERSONA ENCONTRADA EN RENIEC
+                    // =====================================
+
+                    if (data.encontrado) {
+
+                        const nombres =
+                            data.persona.nombres;
+
+                        const apellidos =
+                            data.persona.apellidoPaterno
+                            + " "
+                            + data.persona.apellidoMaterno;
+
+
+                        // =================================
+                        // MOSTRAR DATOS NORMALIZADOS
+                        // =================================
+
+                        nombresInput.value =
+                            capitalizarNombre(nombres);
+
+                        apellidosInput.value =
+                            capitalizarNombre(apellidos);
+
+
+                        // =================================
+                        // BLOQUEAR DATOS CONSULTADOS
+                        // =================================
+
+                        nombresInput.readOnly = true;
+
+                        apellidosInput.readOnly = true;
+
+                        dniInput.readOnly = true;
+
+
+                        mensaje.innerHTML = `
+                                    <div class="alert alert-success py-2">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Datos encontrados correctamente.
+                                    </div>
+                                `;
+
+                        return;
+                    }
+
+
+                    // =====================================
+                    // NO ENCONTRADO
+                    // =====================================
+
+                    nombresInput.value = "";
+
+                    apellidosInput.value = "";
+
+                    mensaje.innerHTML = `
+                                <div class="alert alert-danger py-2">
+                                    <i class="bi bi-exclamation-circle me-1"></i>
+                                    ${data.mensaje ?? "No se encontraron datos."}
+                                </div>
+                            `;
+
+                }
+                catch (error) {
+
+                    console.error(error);
+
+                    mensaje.innerHTML = `
+                                <div class="alert alert-danger py-2">
+                                    <i class="bi bi-exclamation-circle me-1"></i>
+                                    No se pudo consultar el DNI.
+                                    Intente nuevamente.
+                                </div>
+                            `;
+
+                }
+                finally {
+
+                    boton.disabled = false;
+
+                    boton.innerHTML = `
+                                <i class="bi bi-search me-1"></i>
+                                Consultar DNI
+                            `;
+                }
+
+            });
+
+    </script>
+}

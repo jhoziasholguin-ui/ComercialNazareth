@@ -1,0 +1,194 @@
+﻿@model ComercialNazareth.Models.ViewModels.RegistrarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Registrar Usuario";
+}
+
+<div class="container mt-4">
+
+    ```
+    <div class="card shadow-sm"
+         style="max-width: 600px;">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+                Registrar Usuario
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Registrar"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+
+                @* ==========================================
+               VALIDACIONES
+               ========================================== *@
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+
+                @* ==========================================
+               NOMBRES
+               ========================================== *@
+
+                <div class="mb-3">
+
+                    <label asp-for="Nombres"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Nombres"
+                           class="form-control"
+                           autocomplete="given-name" />
+
+                    <span asp-validation-for="Nombres"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                @* ==========================================
+               APELLIDOS
+               ========================================== *@
+
+                <div class="mb-3">
+
+                    <label asp-for="Apellidos"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Apellidos"
+                           class="form-control"
+                           autocomplete="family-name" />
+
+                    <span asp-validation-for="Apellidos"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                @* ==========================================
+               EMAIL
+               ========================================== *@
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                @* ==========================================
+               CONTRASEÑA
+               ========================================== *@
+
+                <div class="mb-3">
+
+                    <label asp-for="Password"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           autocomplete="new-password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                @* ==========================================
+               ROL
+               ========================================== *@
+
+                <div class="mb-3">
+
+                    <label asp-for="IdRol"
+                           class="form-label">
+                        Rol
+                    </label>
+
+                    <select asp-for="IdRol"
+                            class="form-select">
+
+                        <option value="">
+                            -- Seleccione un rol --
+                        </option>
+
+                        <option value="1">
+                            ADMIN
+                        </option>
+
+                        <option value="2">
+                            VENDEDOR
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="IdRol"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                @* ==========================================
+               BOTONES
+               ========================================== *@
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-person-plus"></i>
+                        Registrar Usuario
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    ```
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

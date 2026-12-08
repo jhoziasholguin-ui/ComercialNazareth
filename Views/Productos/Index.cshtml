@@ -1,0 +1,102 @@
+@model ComercialNazareth.ViewModels.ProductoIndexViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+    var stockBajo = Model.Productos.Count(producto => producto.Stock <= producto.StockMinimo);
+}
+
+<main class="module-page inventory-page">
+    <header class="module-hero module-hero--inventory">
+        <div>
+            <span class="module-kicker">Catálogo de la bodega</span>
+            <h1>Productos disponibles</h1>
+            <p>Consulta imágenes, precios y existencias desde una vista clara y ordenada.</p>
+        </div>
+        <div class="module-hero__aside">
+            <span>@stockBajo</span>
+            <small>productos por reponer</small>
+            <a asp-action="Create" class="module-primary"><i class="bi bi-plus-lg"></i> Nuevo producto</a>
+        </div>
+    </header>
+
+    <section class="module-toolbar">
+        <form asp-action="Index" method="get" class="module-search">
+            <i class="bi bi-search"></i>
+            <input name="busqueda" value="@Model.Busqueda" placeholder="Buscar por nombre, categoría o marca" />
+            <select name="estado">
+                <option value="">Todos</option>
+                <option value="true" selected="@(Model.Estado == true)">Activos</option>
+                <option value="false" selected="@(Model.Estado == false)">Inactivos</option>
+            </select>
+            <button type="submit">Buscar</button>
+        </form>
+        <span class="module-pagecount">@Model.TotalRegistros productos</span>
+    </section>
+
+    @if (Model.Productos.Any())
+    {
+        <section class="catalog-grid" aria-label="Listado de productos">
+            @foreach (var item in Model.Productos)
+            {
+                var bajo = item.Stock <= item.StockMinimo;
+                <article class="catalog-card @(bajo ? "is-low" : "")">
+                    <div class="catalog-card__media">
+                        <span class="catalog-card__code">#@item.IdProducto.ToString("D3")</span>
+                        @if (!string.IsNullOrWhiteSpace(item.Imagen))
+                        {
+                            <img src="@item.Imagen" alt="Fotografía de @item.Nombre" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="catalog-card__placeholder">
+                                <i class="bi bi-image"></i>
+                                <span>Sin fotografía</span>
+                            </div>
+                        }
+                        <span class="catalog-card__status @(item.Estado ? "is-active" : "is-inactive")">
+                            @(item.Estado ? "Activo" : "Inactivo")
+                        </span>
+                    </div>
+
+                    <div class="catalog-card__body">
+                        <div class="catalog-card__category">@item.Categoria · @item.Marca</div>
+                        <h2>@item.Nombre</h2>
+
+                        <div class="catalog-card__meta">
+                            <div><small>Precio de venta</small><strong>S/ @item.Precio.ToString("N2")</strong></div>
+                            <div><small>Existencias</small><strong>@item.Stock <span>un.</span></strong></div>
+                        </div>
+
+                        <div class="catalog-stock">
+                            <div><span>@(bajo ? "Stock bajo" : "Stock disponible")</span><small>Mínimo: @item.StockMinimo</small></div>
+                            <div class="catalog-stock__track" aria-hidden="true"><i style="width:@(Math.Min(item.Stock * 5, 100))%"></i></div>
+                        </div>
+
+                        @if (item.FechaVencimiento.HasValue)
+                        {
+                            <div class="catalog-card__expiry"><i class="bi bi-calendar2-check"></i> Vence: @item.FechaVencimiento.Value.ToString("dd/MM/yyyy")</div>
+                        }
+
+                        <footer class="catalog-card__footer">
+                            <a asp-action="Details" asp-route-id="@item.IdProducto"><i class="bi bi-eye"></i> Ver detalle</a>
+                            <a asp-action="Edit" asp-route-id="@item.IdProducto" class="catalog-card__edit"><i class="bi bi-pencil"></i> Editar</a>
+                        </footer>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="module-empty"><i class="bi bi-box-seam"></i><h2>No se encontraron productos</h2><p>Agrega un producto o modifica los filtros de búsqueda.</p><a asp-action="Create">Registrar producto</a></section>
+    }
+
+    @if (Model.TotalPaginas > 1)
+    {
+        <nav class="module-pagination" aria-label="Paginación del catálogo">
+            @for (int pagina = 1; pagina <= Model.TotalPaginas; pagina++)
+            {
+                <a class="@(pagina == Model.PaginaActual ? "is-current" : "")" asp-action="Index" asp-route-pagina="@pagina" asp-route-busqueda="@Model.Busqueda" asp-route-estado="@Model.Estado">@pagina</a>
+            }
+        </nav>
+    }
+</main>

@@ -1,0 +1,173 @@
+@model ComercialNazareth.ViewModels.DashboardViewModel
+
+@{ ViewData["Title"] = "Resumen del negocio"; }
+
+<div class="naz-dashboard module-page summary-page">
+    <header class="naz-hero">
+        <div class="naz-hero-copy">
+            <span class="naz-eyebrow"><i class="bi bi-shop-window"></i> Comercial Nazareth · Ascope</span>
+            <h1>Así marcha<br />el negocio.</h1>
+            <p>Una lectura rápida de las ventas y preferencias de tus clientes.</p>
+            <div class="naz-hero-actions">
+                <a asp-controller="Ventas" asp-action="Create" class="naz-primary-action">
+                    <i class="bi bi-plus-lg"></i><span>Registrar venta</span>
+                </a>
+                <a asp-controller="Reportes" asp-action="Index" class="naz-text-action">
+                    Ver reportes <i class="bi bi-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <section class="naz-total" aria-labelledby="total-label">
+            <div class="naz-total-heading">
+                <span id="total-label">Venta de hoy</span>
+                <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+            </div>
+            <div id="totalVendido" class="naz-total-value">
+                <small>S/</small>@Model.TotalHoy.ToString("N2")
+            </div>
+            <div class="naz-total-foot">
+                <span>@Model.VentasHoy operaciones de caja</span>
+                <span class="naz-live"><i></i> actualizado</span>
+            </div>
+        </section>
+    </header>
+
+    <section class="workbench-quick" aria-label="Situación de la bodega">
+        <a asp-controller="Inventario" asp-action="Index"><span>Stock bajo</span><strong>@Model.ProductosStockBajo</strong><small>productos para reponer</small></a>
+        <a asp-controller="Inventario" asp-action="Index"><span>Productos por vencer</span><strong>@Model.ProductosPorVencer</strong><small>dentro de 30 días</small></a>
+        <a asp-controller="Compras" asp-action="Index"><span>Compras del mes</span><strong>S/ @Model.ComprasDelMes.ToString("N2")</strong><small>mercadería recibida</small></a>
+    </section>
+
+    <div class="naz-ledger-strip" aria-hidden="true">
+        <span>VENTAS</span><i></i><span>INVENTARIO</span><i></i><span>CLIENTES</span><i></i><span>ASC-20</span>
+    </div>
+
+    <section class="naz-snapshot" aria-label="Indicadores principales">
+        <article class="naz-snapshot-item">
+            <span class="naz-index">01</span>
+            <div>
+                <p>Ventas registradas</p>
+                <strong id="cantidadVentas">@Model.CantidadVentas</strong>
+                <small>operaciones completadas</small>
+            </div>
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+        </article>
+
+        <article class="naz-snapshot-item">
+            <span class="naz-index">02</span>
+            <div>
+                <p>Producto preferido</p>
+                <strong id="productoMasVendido">@(Model.ProductoMasVendido ?? "Sin datos")</strong>
+                <small>mayor rotación</small>
+            </div>
+            <i class="bi bi-basket2" aria-hidden="true"></i>
+        </article>
+
+        <article class="naz-snapshot-item">
+            <span class="naz-index">03</span>
+            <div>
+                <p>Pago más usado</p>
+                <strong id="metodoPagoMasUsado">@(Model.MetodoPagoMasUsado ?? "Sin datos")</strong>
+                <small>preferencia de clientes</small>
+            </div>
+            <i class="bi bi-wallet2" aria-hidden="true"></i>
+        </article>
+    </section>
+
+    <section class="naz-insight-grid" aria-label="Análisis de ventas">
+        <article class="naz-chart-panel naz-chart-products">
+            <header class="naz-panel-heading">
+                <div>
+                    <span class="naz-panel-kicker">Movimiento de inventario</span>
+                    <h2>Productos más vendidos</h2>
+                </div>
+                <span class="naz-panel-mark"><i class="bi bi-box-seam"></i></span>
+            </header>
+            <div class="naz-chart-wrap naz-chart-bar">
+                <canvas id="productosChart"></canvas>
+            </div>
+        </article>
+
+        <article class="naz-chart-panel naz-chart-payments">
+            <header class="naz-panel-heading">
+                <div>
+                    <span class="naz-panel-kicker">Comportamiento de compra</span>
+                    <h2>Métodos de pago</h2>
+                </div>
+            </header>
+            <div class="naz-chart-wrap naz-chart-doughnut">
+                <canvas id="metodosPagoChart"></canvas>
+            </div>
+            <a asp-controller="Reportes" asp-action="MetodoPago" class="naz-panel-link">
+                Consultar detalle <i class="bi bi-arrow-right"></i>
+            </a>
+        </article>
+    </section>
+
+    <footer class="naz-dashboard-foot">
+        <span>Comercial Nazareth</span>
+        <span>Ventas e inventario en un solo lugar</span>
+    </footer>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const productosLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Productos.Select(x => x.Producto)));
+        const productosData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Productos.Select(x => x.CantidadVendida)));
+        const metodoPagoLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MetodosPago.Select(x => x.MetodoPago)));
+        const metodoPagoData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MetodosPago.Select(x => x.TotalGenerado)));
+
+        Chart.defaults.font.family = '"Aptos", "Segoe UI", sans-serif';
+        Chart.defaults.color = '#667168';
+
+        new Chart(document.getElementById('productosChart'), {
+            type: 'bar',
+            data: {
+                labels: productosLabels,
+                datasets: [{
+                    label: 'Unidades vendidas',
+                    data: productosData,
+                    backgroundColor: '#c65a32',
+                    hoverBackgroundColor: '#3a202b',
+                    borderRadius: 7,
+                    borderSkipped: false,
+                    barThickness: 28
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0 } },
+                    y: { beginAtZero: true, border: { display: false }, grid: { color: '#e7ddd0' }, ticks: { precision: 0 } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('metodosPagoChart'), {
+            type: 'doughnut',
+            data: {
+                labels: metodoPagoLabels,
+                datasets: [{
+                    label: 'Total vendido',
+                    data: metodoPagoData,
+                    backgroundColor: ['#3a202b', '#c65a32', '#f0b84b', '#b9d8b0'],
+                    hoverOffset: 6,
+                    borderWidth: 4,
+                    borderColor: '#fffdf8'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 18 } }
+                }
+            }
+        });
+    </script>
+}
