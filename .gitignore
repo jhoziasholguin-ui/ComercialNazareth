@@ -6,3 +6,8 @@
 *.userosscache
 *.sln.docstates
 *.publishsettings
+publish/
+artifacts/
+*.log
+*.env
+appsettings.*.local.json
