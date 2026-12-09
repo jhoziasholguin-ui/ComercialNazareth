@@ -27,13 +27,13 @@ jobs:
         run: dotnet build --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish -c Release -o ./publish_output
+        run: dotnet publish ./ComercialNazareth.csproj -c Release -o ./publish_output
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          name:  web-app
+          path:  ./publish_output
 
   deploy:
     runs-on: ubuntu-latest
@@ -46,7 +46,8 @@ jobs:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
-          name: .net-app
+          name:  web-app
+          path: ./publish_output
       
       - name: Login to Azure
         uses: azure/login@v2
@@ -61,5 +62,5 @@ jobs:
         with:
           app-name: 'comercialnazaret'
           slot-name: 'Production'
-          package: ./publish_output
+          package:  ./publish_output
           
